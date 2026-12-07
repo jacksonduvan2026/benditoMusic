@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090e19" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Bendito Music</title>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand"
+        ><img src="./icons/icon-180.png" alt="" />Bendito<span>Music</span></a
+      ><button id="settings" aria-label="Ajustes y respaldo">Ajustes</button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="disc" aria-hidden="true"></div>
+        <div class="heroText">
+          <small>BIBLIOTECA PERSONAL</small>
+          <h1>BLESSD<span>.</span></h1>
+          <span id="count">0 canciones</span>
+        </div>
+      </section>
+      <aside id="install" hidden>
+        Para instalarla en Safari, toca <b>Compartir → Añadir a pantalla de inicio → Añadir</b>.
+        Abre el icono antes de importar. La instalación ayuda a conservar tu música. Guarda también
+        los originales.
+      </aside>
+      <div class="headline">
+        <h2>Mi biblioteca</h2>
+        <button class="primary" id="import">＋ Importar</button>
+      </div>
+      <input
+        id="files"
+        type="file"
+        accept=".mp3,.m4a,.flac,.wav,.ogg,.mp4,.mov,.m4v,.webm"
+        multiple
+        hidden
+      />
+      <section id="importStatus" hidden>
+        <progress id="progress" max="100"></progress>
+        <p id="stage" role="status"></p>
+        <details>
+          <summary>Resultados por archivo</summary>
+          <ul id="results"></ul>
+        </details>
+      </section>
+      <nav aria-label="Biblioteca">
+        <button data-tab="all" aria-pressed="true">Canciones</button
+        ><button data-tab="fav">Favoritos</button><button data-tab="lists">Playlists</button>
+      </nav>
+      <section id="collections" hidden></section>
+      <div class="filters">
+        <input
+          id="search"
+          type="search"
+          placeholder="Buscar en mi música"
+          aria-label="Buscar por título, artista o álbum"
+        /><select id="sort" aria-label="Ordenar por">
+          <option value="recent">Recientes</option>
+          <option value="title">Título</option>
+          <option value="album">Álbum</option>
+        </select>
+      </div>
+      <div id="tracks"></div>
+      <button id="more" hidden>Ver más canciones</button>
+      <footer><span id="space"></span><span>v1.1.0</span></footer>
+    </main>
+    <div id="mini" hidden>
+      <button id="expand">
+        <img class="miniArt" alt="" /><span
+          ><b id="miniTitle"></b><small id="miniArtist"></small
+        ></span></button
+      ><button id="miniPlay" aria-label="Reproducir">▶</button>
+    </div>
+    <audio id="audio" preload="metadata" playsinline></audio>
+    <dialog id="player">
+      <div class="dialogTop">
+        <small>REPRODUCIENDO</small><button data-close aria-label="Cerrar reproductor">⌄</button>
+      </div>
+      <img id="art" alt="Carátula" />
+      <h2 id="title"></h2>
+      <p id="artist"></p>
+      <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Posición" />
+      <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+      <div class="transport">
+        <button id="shuffle" aria-label="Aleatorio">⤨</button
+        ><button id="prev" aria-label="Anterior">❮</button
+        ><button id="play" class="primary" aria-label="Reproducir">▶</button
+        ><button id="next" aria-label="Siguiente">❯</button
+        ><button id="repeat" aria-label="Repetir">↻</button>
+      </div>
+      <div class="tools">
+        <button id="queue">Cola</button
+        ><select id="sleep" aria-label="Temporizador para dormir">
+          <option value="0">Temporizador</option>
+          <option value="15">15 minutos</option>
+          <option value="30">30 minutos</option>
+          <option value="60">60 minutos</option>
+        </select>
+      </div>
+    </dialog>
+    <dialog id="sheet">
+      <div class="dialogTop">
+        <h2 id="sheetTitle"></h2>
+        <button data-close aria-label="Cerrar">✕</button>
+      </div>
+      <div id="sheetBody"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <input type="file" accept=".json,application/json" id="backupFile" hidden />
+    <input type="file" accept=".zip,application/zip" id="archiveFile" hidden />
+    <script src="./lib/zip.min.js" defer></script>
+    <script src="./lib/jsmediatags.min.js" defer></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
